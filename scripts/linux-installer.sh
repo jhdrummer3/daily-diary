@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # SPDX-License-Identifier: AGPL-3.0-or-later
-# Daily Diary Linux installer. Download it from the GitHub release page, then run:
-#   bash DailyDiary-Linux-Installer.sh
-# It downloads the newest Daily Diary for Linux and installs it for you, with a menu entry.
+# Keeper Keyring Linux installer. Download it from the GitHub release page, then run:
+#   bash KeeperKeyring-Linux-Installer.sh
+# It downloads the newest Keeper Keyring for Linux and installs it for you, with a menu entry.
 # It works on Arch, Debian, Ubuntu, Fedora and NixOS (Sona), and asks for your password with sudo
 # only if something the app needs is missing (it says what it installs first).
 # The same installer serves every app of Josh and Carol; it looks at what it downloaded and installs
@@ -10,8 +10,8 @@
 # program, as a GJS (GTK) app, or as a Python GTK app.
 set -euo pipefail
 APP=daily-diary
-NAME="Daily Diary"
-REPOS="sona-groop/daily-diary carol-weeks/daily-diary jhdrummer3/daily-diary jhdrummer3/daily-diary-carol"
+NAME="Keeper Keyring"
+REPOS="sona-groop/keeper-keyring carol-weeks/keeper-keyring sona-groop/daily-diary carol-weeks/daily-diary jhdrummer3/daily-diary jhdrummer3/daily-diary-carol"
 DATA=${XDG_DATA_HOME:-$HOME/.local/share}
 BIN=$HOME/.local/bin
 say() { printf '%s\n' "$*"; }
@@ -113,6 +113,7 @@ if command -v nix-build >/dev/null && { is_nixos || [ -n "${USE_NIX:-}" ]; } && 
   NIX="nix --extra-experimental-features nix-command"
   if [ -f "$HOME/.nix-profile/manifest.json" ] && command -v nix >/dev/null; then
     $NIX profile remove "$APP" >/dev/null 2>&1 || true
+    $NIX profile remove keeper-keyring >/dev/null 2>&1 || true
     $NIX profile add "$OUT" 2>/dev/null || $NIX profile install "$OUT"
   else
     nix-env -i "$OUT" >/dev/null

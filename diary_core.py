@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
-# Daily Diary. Copyright (C) 2026 Carol and Josh (jhdrummer3).
-"""The parts of Daily Diary that need no window.
+# Keeper Keyring. Copyright (C) 2026 Carol and Josh (jhdrummer3).
+"""The parts of Keeper Keyring that need no window.
 
 The diary is one locked file. A random key locks the words (AES-256-GCM). That
 key is itself locked twice: once with your password and once with your recovery
@@ -21,7 +21,7 @@ import subprocess
 from cryptography.exceptions import InvalidTag
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 
-VERSION = "1.1.0"
+VERSION = "1.2.3"
 YEARS = 4
 FIRST_DAY = datetime.date(2027, 1, 1)      # so four years end on December 31, 2030
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -406,7 +406,7 @@ def set_reminder(settings):
     service = os.path.join(units, "daily-diary-reminder.service")
     timer = os.path.join(units, "daily-diary-reminder.timer")
     want = {
-        service: "[Unit]\nDescription=Daily Diary reminder across the screen\n\n"
+        service: "[Unit]\nDescription=Keeper Keyring reminder across the screen\n\n"
                  "[Service]\nType=oneshot\nExecStart=\"%s\" --remind\n" % launcher().replace("%", "%%"),
         timer: "[Unit]\nDescription=Remind me every day to write in my diary\n\n"
                "[Timer]\nOnCalendar=*-*-* %02d:%02d:00\nAccuracySec=5s\nPersistent=true\n\n"

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: AGPL-3.0-or-later
-# Daily Diary. Copyright (C) 2026 Carol and Josh (jhdrummer3).
-"""Daily Diary: a locked diary for four years, for blind and sighted people.
+# Keeper Keyring. Copyright (C) 2026 Carol and Josh (jhdrummer3).
+"""Keeper Keyring: a locked diary for four years, for blind and sighted people.
 
   daily-diary            open the diary
   daily-diary --remind   the daily reminder, if today's page is empty (the timer runs this)
@@ -22,10 +22,11 @@ gi.require_version("Gdk", "3.0")
 gi.require_version("PangoCairo", "1.0")
 from gi.repository import Gdk, Gio, GLib, Gtk, Pango, PangoCairo  # noqa: E402
 
-APP_NAME = "Daily Diary"
+APP_NAME = "Keeper Keyring"
+WELCOME = "Welcome! I'm your Keeper of Secrets, ideas and anything else you need kept."
 REMINDER = "Don't forget to write in your Diary today!"
 
-HELP = """Daily Diary help
+HELP = """Keeper Keyring help
 
 Your diary has one page for every day, for four years: January 1, 2027 to December 31, 2030. At the top of every page are the date and a famous quote of the day. Everything is saved by itself as you write.
 
@@ -115,7 +116,7 @@ def play(name, done=None):
             try:
                 p = Gio.Subprocess.new([player, path], Gio.SubprocessFlags.STDOUT_SILENCE | Gio.SubprocessFlags.STDERR_SILENCE)
                 p.wait_async(None, finish)
-                GLib.timeout_add(5000, finish)
+                GLib.timeout_add(15000, finish)     # longer than the longest sound
                 return
             except GLib.Error:
                 continue
@@ -140,7 +141,7 @@ class Banner(Gtk.Window):
 
     def __init__(self):
         super().__init__(type=Gtk.WindowType.POPUP)
-        self.set_title("Daily Diary reminder")
+        self.set_title("Keeper Keyring reminder")
         self.set_accept_focus(False)
         display = Gdk.Display.get_default()
         monitor = display.get_primary_monitor() or display.get_monitor(0)
@@ -846,7 +847,7 @@ class DiaryWindow(Gtk.ApplicationWindow):
 
         self.stack.add_named(self.build_create(), "create")
         self.stack.add_named(self.build_unlock(), "unlock")
-        self.welcome = Gtk.Label(label="Welcome to your Diary")
+        self.welcome = Gtk.Label(label=WELCOME, wrap=True, justify=Gtk.Justification.CENTER, max_width_chars=30, margin=24)
         self.welcome.get_style_context().add_class("welcome")
         self.stack.add_named(self.welcome, "welcome")
         self.stack.add_named(self.build_main(), "main")
@@ -892,7 +893,7 @@ window, dialog { font-size: %d%%; }
 .date { font-size: 150%%; font-weight: bold; }
 .quote { font-style: italic; font-size: 110%%; }
 .birthday { font-weight: bold; }
-.welcome { font-size: 260%%; font-weight: bold; }
+.welcome { font-size: 200%%; font-weight: bold; }
 """ % size).encode())
 
     # -- Making and unlocking --
@@ -923,7 +924,7 @@ window, dialog { font-size: %d%%; }
         words = self.about = readable()
         words.set_text("Your diary will have a page for every day for four years, from January 1, 2027 to December 31, 2030. "
                        "First choose a password to lock it, with 4 or more letters or numbers. A longer one is safer.")
-        name_it(self.new1, "Choose a password", "Welcome to Daily Diary. " + words.get_text())
+        name_it(self.new1, "Choose a password", "Welcome to Keeper Keyring. " + words.get_text())
         return self.door("Make your diary", words, grid, show, button("_Make my diary", self.create))
 
     def new_password(self, one, two):
@@ -1207,7 +1208,7 @@ window, dialog { font-size: %d%%; }
 
     def build_settings(self):
         box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=12, border_width=16)
-        self.s_welcome = Gtk.CheckButton.new_with_mnemonic("The _voice says Welcome to your Diary")
+        self.s_welcome = Gtk.CheckButton.new_with_mnemonic("The _voice welcomes me when I open my diary")
         self.s_reminder = Gtk.CheckButton.new_with_mnemonic("Daily _reminder across the screen")
         self.s_hour = combo([datetime.time(h).strftime("%I %p").lstrip("0") for h in range(24)])
         self.s_minute = combo(["%02d" % m for m in range(0, 60, 5)])
@@ -1290,7 +1291,7 @@ window, dialog { font-size: %d%%; }
             self.say(self.s_range.get_text())
 
     def help(self):
-        d = self.dialog(title="Daily Diary help", modal=True, default_width=720, default_height=560)
+        d = self.dialog(title="Keeper Keyring help", modal=True, default_width=720, default_height=560)
         d.add_button("_Close", Gtk.ResponseType.CLOSE)
         view, scroll = text_area("Help")
         view.set_editable(False)
@@ -1422,7 +1423,7 @@ def main():
         print(__doc__)
         return 0
     if "--version" in sys.argv:
-        print("Daily Diary", core.VERSION)
+        print("Keeper Keyring", core.VERSION)
         return 0
     if "--remind" in sys.argv or "--remind-now" in sys.argv:
         return remind(always="--remind-now" in sys.argv)

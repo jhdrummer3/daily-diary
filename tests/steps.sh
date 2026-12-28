@@ -13,9 +13,9 @@ MARCH="@2027-03-10 20:30:00"; WHEN=$MARCH; [ $PART = reminder ] && WHEN="@2026-1
 python3 "$HERE/fake_linda.py" "$DD_LOG" & L=$!
 sleep 1
 faketime -f "$WHEN" "$APP" 2>"$T/err" & A=$!
-focus "Daily Diary"; sleep 0.5
+focus "Keeper Keyring"; sleep 0.5
 [ $fail = 0 ] || { cat "$T/err"; kill $L $A 2>/dev/null; exit 1; }
-make() { t "rose"; k Return; t "rose"; k Return; focus "Your recovery code"; k alt+k; focus "Daily Diary"; sleep 2; }
+make() { t "rose"; k Return; t "rose"; k Return; focus "Your recovery code"; k alt+k; focus "Keeper Keyring"; sleep 2; }
 case $PART in
 diary)
 pic 1-create
@@ -25,7 +25,7 @@ ok "short password refused" 'said "too short"'
 k ctrl+a; t "rose"; k Return; t "rose"; k Return
 focus "Your recovery code"; pic 2-code
 CODE=$(python3 "$HERE/tree.py" >/dev/null; k ctrl+a; k ctrl+c; sleep 0.2; xclip -o -selection clipboard 2>/dev/null)
-k alt+k; focus "Daily Diary"; sleep 2.5
+k alt+k; focus "Keeper Keyring"; sleep 0.3; pic 2b-welcome; sleep 2.5
 ok "welcome voice played" 'grep -q "paplay .*welcome.wav" "$DD_LOG"'
 ok "date and quote said" 'said "20[0-9][0-9]\. Famous quote of the day: "'
 ok "voice before the page" '[ $(grep -n welcome.wav "$DD_LOG" | head -1 | cut -d: -f1) -lt $(grep -n "Famous quote of the day" "$DD_LOG" | head -1 | cut -d: -f1) ]'
@@ -36,7 +36,7 @@ ok "page has focus and a name" 'grep -q "text | Diary page for .*FOCUSED" "$T/tr
 ok "today counts as written" 'grep -q "last_written\": \"20" "$XDG_CONFIG_HOME/daily-diary/settings.json"'
 k alt+Page_Down; ok "next day" 'said "This page is empty"'
 k alt+Page_Up
-k ctrl+g; focus "Go to a date"; pic 4-goto; k alt+g; focus "Daily Diary"
+k ctrl+g; focus "Go to a date"; pic 4-goto; k alt+g; focus "Keeper Keyring"
 k ctrl+f; t "cookies"; k Return; ok "find" 'said "1 page found"'; pic 5-find; k Return
 ok "find opens the page" 'said "You have written on this page"'
 k ctrl+l; ok "locked" 'said "Your diary is locked"'; pic 12-locked
@@ -44,7 +44,7 @@ python3 "$HERE/tree.py" > "$T/tree6"; ok "nothing readable when locked" '! grep 
 t "nope"; k Return; ok "wrong password" 'said "not right"'
 k alt+f; focus "I forgot my password"; t "$CODE"; k Return
 focus "Choose a new password"; t "tulip"; k Return; t "tulip"; k Return
-focus "Daily Diary"; sleep 2.5; k ctrl+l; t "tulip"; k Return; sleep 2
+focus "Keeper Keyring"; sleep 2.5; k ctrl+l; t "tulip"; k Return; sleep 2
 n=$(grep -c "paplay .*welcome.wav" "$DD_LOG"); ok "recovery code, new password, unlocked" '[ $n = 3 ]'
 k ctrl+q; sleep 1; ok "closed" '! kill -0 $A 2>/dev/null'
 ok "no private words in the files" '! grep -rqi "cookies" "$XDG_DATA_HOME" "$XDG_CONFIG_HOME"'
@@ -65,7 +65,7 @@ echo "allday=$(( 20 * 60 ))" > "$TC/players/Carol/settings.cfg"
 ok "the lists have labels" 'grep -q "combo box | .* | Month" "$T/tree4" && grep -q "combo box | .* | Day" "$T/tree4"'
 k alt+5; pic 9-settings; python3 "$HERE/tree.py" > "$T/tree5"
 k alt+1; pic 10-birthday-on-page; k F2; ok "birthday on its page" 'said "Today is Joe.s birthday, turning"'
-k F1; focus "Daily Diary help"; pic 11-help; k Escape; focus "Daily Diary"
+k F1; focus "Keeper Keyring help"; pic 11-help; k Escape; focus "Keeper Keyring"
 k ctrl+l; python3 "$HERE/tree.py" > "$T/tree6"
 ok "nothing readable when locked" '! grep -qi "Joe\|Mary\|Shopping" "$T/tree6"'
 k ctrl+q; sleep 1; ok "closed" '! kill -0 $A 2>/dev/null'
@@ -102,7 +102,7 @@ k ctrl+t; ok "today is not there yet" 'said "goes from Friday, January 1, 2027 t
 k ctrl+q; sleep 1
 faketime -f "$WHEN" "$APP" --remind; ok "no reminder before the diary begins" '! said "forget to write"'
 faketime -f "$MARCH" "$APP" 2>>"$T/err" & A=$!
-focus "Daily Diary"; t "rose"; k Return; sleep 2.5; t "Hello"; sleep 2; k ctrl+q; sleep 1
+focus "Keeper Keyring"; t "rose"; k Return; sleep 2.5; t "Hello"; sleep 2; k ctrl+q; sleep 1
 ok "opens on today" 'said "Wednesday, March 10, 2027"'
 # The reminder: quiet when written today, across the screen when not.
 faketime -f "$MARCH" "$APP" --remind; ok "no reminder when already written" '! said "forget to write"'

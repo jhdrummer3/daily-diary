@@ -1,4 +1,4 @@
-# Daily Diary. Copyright (C) 2026 Carol and Josh (jhdrummer3). AGPL-3.0-or-later.
+# Keeper Keyring. Copyright (C) 2026 Carol and Josh (jhdrummer3). AGPL-3.0-or-later.
 import datetime
 import json
 import os
@@ -171,6 +171,15 @@ class Reminder(unittest.TestCase):
         core.write_file(core.settings_path(), '{"hour": "x", "size": 2}')
         s = core.load_settings()
         self.assertEqual((s["hour"], s["size"]), (20, 2))
+
+
+class Sounds(unittest.TestCase):
+    def test_sounds(self):
+        import wave
+        for name in ("welcome", "reminder"):
+            with wave.open(os.path.join(core.SHARE, "sounds", name + ".wav")) as w:
+                self.assertEqual((w.getsampwidth(), w.getframerate(), w.getnchannels()), (3, 48000, 2))
+                self.assertLess(w.getnframes() / 48000, 14)     # play() goes on by itself after 15 seconds
 
 
 unittest.main()

@@ -1,0 +1,5 @@
+html, body { margin: 0; height: 100%; overflow: hidden; background: #330d59; color: #fff; cursor: pointer; }
+body { border-bottom: 6px solid #ffd54a; box-sizing: border-box; }
+#words { margin: 0; position: absolute; white-space: nowrap; font: bold 46px/90px system-ui, sans-serif; animation: across 14s linear 2; left: 100%; }
+@keyframes across { from { transform: translateX(0); } to { transform: translateX(calc(-100vw - 100%)); } }
+@media (prefers-reduced-motion: reduce) { #words { animation: none; left: 0; right: 0; text-align: center; } }

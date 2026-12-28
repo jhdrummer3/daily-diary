@@ -1,0 +1,37 @@
+/* SPDX-License-Identifier: AGPL-3.0-or-later */
+/* Keeper Keyring. Copyright (C) 2026 Carol and Josh (jhdrummer3). */
+* { box-sizing: border-box; }
+:root { --paper: #f7f3fc; --ink: #241a3a; --line: #5b2a86; --box: #fff; --hot: #e6d8fa; color-scheme: light dark; }
+@media (prefers-color-scheme: dark) { :root { --paper: #17111f; --ink: #f4effb; --line: #c79bf0; --box: #221a2e; --hot: #46305f; } }
+body.contrast { --paper: #000; --ink: #fff; --line: #ff0; --box: #000; --hot: #333300; }
+body { margin: 0; font: 18px/1.45 system-ui, sans-serif; background: var(--paper); color: var(--ink); }
+body.size1 { font-size: 24px; }
+body.size2 { font-size: 31px; }
+#tabs { display: flex; flex-wrap: wrap; gap: 6px; padding: 8px; border-bottom: 2px solid var(--line); }
+#tabs[hidden] { display: none; }
+#tabs button { width: auto; margin: 0; padding: 10px 14px; }
+#tabs button[aria-current] { background: var(--line); color: var(--paper); font-weight: bold; }
+main { max-width: 900px; margin: 0 auto; padding: 8px 14px 90px; }
+h1 { font-size: 1.5em; margin: .3em 0; }
+h1:focus { outline: none; }
+.quote { font-style: italic; }
+.birthday { font-weight: bold; }
+.welcome { font-size: 1.8em; text-align: center; margin-top: 15vh; }
+.code { font-size: 1.4em; font-weight: bold; letter-spacing: .05em; }
+.page { white-space: pre-wrap; overflow-wrap: anywhere; background: var(--box); border: 2px solid var(--line); border-radius: 10px; padding: 12px; }
+button, input, select, textarea { font: inherit; color: var(--ink); background: var(--box); border: 2px solid var(--line); border-radius: 10px; padding: 11px; }
+button { cursor: pointer; margin: 4px 0; min-height: 48px; }
+button:hover { background: var(--hot); }
+:is(button, input, select, textarea):focus-visible { outline: 4px solid #1c71d8; outline-offset: 1px; }
+label { display: block; margin: 10px 0; }
+label > :is(input:not([type=checkbox]), select, textarea) { display: block; width: 100%; margin-top: 4px; }
+input[type=checkbox] { width: 1.4em; height: 1.4em; vertical-align: middle; margin-right: .4em; }
+textarea { width: 100%; min-height: 38vh; resize: vertical; }
+textarea.small { min-height: 6em; }
+.row { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+.row button { margin: 0; }
+ul.list { list-style: none; margin: 8px 0; padding: 0; }
+ul.list button { display: block; width: 100%; text-align: left; overflow-wrap: anywhere; }
+#status { position: fixed; bottom: 0; left: 0; right: 0; margin: 0; padding: 8px 14px; background: var(--hot); border-top: 2px solid var(--line); max-height: 25vh; overflow: auto; }
+#status:empty { display: none; }
+[hidden] { display: none !important; }

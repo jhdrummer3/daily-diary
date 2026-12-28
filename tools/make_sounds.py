@@ -1,8 +1,9 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
-# Daily Diary. Copyright (C) 2026 Carol and Josh (jhdrummer3).
+# Keeper Keyring. Copyright (C) 2026 Carol and Josh (jhdrummer3).
 """Makes sounds/welcome.wav and sounds/reminder.wav (24-bit, 48,000 Hz, stereo).
 
 Usage: make_sounds.py PIPER KRISTIN_MODEL.onnx   (ffmpeg must be on PATH)
+Each recording comes out a little different: listen to it, and make it again if a word is not clear.
 The voice is Piper's Kristin voice (LibriVox recordings, public domain).
 """
 import math
@@ -20,7 +21,7 @@ def welcome(piper, model):
     with tempfile.TemporaryDirectory() as t:
         raw = os.path.join(t, "raw.wav")
         subprocess.run([piper, "-m", model, "-f", raw, "--length-scale", "1.05"],
-                       input=b"Welcome to your Diary.\n", check=True)
+                       input=b"Welcome! I'm your keeper of secrets, ideas, and anything else you need kept.\n", check=True)
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", raw, "-af", "loudnorm=I=-18:TP=-2,adelay=60:all=1,apad=pad_dur=0.15",
                         "-ar", str(RATE), "-ac", "2", "-c:a", "pcm_s24le", "-fflags", "+bitexact", "-flags:a", "+bitexact",
                         os.path.join(OUT, "welcome.wav")], check=True)
